@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambiance: a local-AI playlist curator · Daryll France</title>
+<meta name="description" content="Describe a mood, and a local LLM builds a playlist from songs you already love. Built in Rust and TypeScript with Claude Code.">
+<link rel="canonical" href="https://daryllf.github.io/projects/ambiance.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Daryll France">
+<meta property="og:title" content="Ambiance: a local-AI playlist curator">
+<meta property="og:description" content="Describe a mood, and a local LLM builds a playlist from songs you already love. Built in Rust and TypeScript with Claude Code.">
+<meta property="og:url" content="https://daryllf.github.io/projects/ambiance.html">
+<meta property="og:image" content="https://daryllf.github.io/assets/img/og/og-ambiance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Ambiance: a local-AI playlist curator.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1117">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="stagebar" aria-label="Steps">
+  <div class="inner">
+    <a class="home" href="../index.html">Daryll France</a>
+    <ol>
+      <li data-for="context"><a href="#context"><span class="dot" aria-hidden="true"></span>context</a></li>
+      <li data-for="problem"><a href="#problem"><span class="dot" aria-hidden="true"></span>problem</a></li>
+      <li data-for="build"><a href="#build"><span class="dot" aria-hidden="true"></span>build</a></li>
+      <li data-for="decisions"><a href="#decisions"><span class="dot" aria-hidden="true"></span>decisions</a></li>
+      <li data-for="results"><a href="#results"><span class="dot" aria-hidden="true"></span>results</a></li>
+      <li data-for="ai"><a href="#ai"><span class="dot" aria-hidden="true"></span>with AI</a></li>
+      <li data-for="next"><a href="#next"><span class="dot" aria-hidden="true"></span>next</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main">
+<div class="track">
+  <header class="job-head">
+    <p class="crumb"><a href="../index.html#deploy">← All work</a></p>
+    <h1>Ambiance: a local-AI playlist curator</h1>
+    <p class="lede">Describe a mood, and a local LLM builds a playlist from songs you already love.</p>
+    <div class="job-meta"><span>Independent</span><span>2026</span><span>built with Claude Code</span><span class="ok">✓ passed</span></div>
+  </header>
+
+  <figure class="diagram demo">
+    <img src="../assets/img/demo/ambiance-dune.gif" width="1267" height="754" alt="A real curate in the Ambiance web app. A mood description of Dune Parts One and Two is entered. Inspect reads its themes (destiny, vengeance, war, prophecy) and moods (tense, dark, ominous, tragic). The curator then builds a seven-song arc, Dune: The Sands of Destiny, with a reason for each pick, and publishes it to Spotify.">
+    <figcaption>A real curate from a Dune description: inspect, curate an arc, publish. <a href="https://open.spotify.com/playlist/4e4l8eCCdMN87JRCrxEaIA">Listen to the playlist on Spotify</a>.</figcaption>
+  </figure>
+
+  <div class="steps">
+    <section class="step" id="context" data-stage="context" aria-labelledby="context-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="context-h">context</h2>
+      <div class="prose">
+        <p>Ambiance is a curator. You describe a mood in plain text (a scene, a story, a season, a feeling), and it builds a playlist of about 90 minutes from your own liked songs, sequenced into an arc. It doesn't discover new music; it rediscovers the music you already love.</p>
+      </div>
+    </section>
+
+    <section class="step" id="problem" data-stage="problem" aria-labelledby="problem-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="problem-h">problem</h2>
+      <div class="prose">
+        <p>To match songs to a mood, Ambiance has to know what each song is about and how it feels. Once I started building, I found that Spotify's API no longer offered audio features, recommendations, genres or popularity. The curator design held up anyway, because it never depended on them: I rebuilt the signal from lyrics. And I gave myself a hard constraint: local models only, with no paid API, on a 6 GB GPU.</p>
+      </div>
+    </section>
+
+    <section class="step" id="build" data-stage="build" aria-labelledby="build-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="build-h">build</h2>
+      <figure class="diagram reveal">
+        <img src="../assets/img/diagrams/ambiance-two-stage.svg" width="960" height="430" alt="Stage one builds the library once: sync liked songs and lyrics, distill each song into a compact profile with a local LLM, and embed it into a semantic index stored in SQLite. Stage two runs for every playlist: describe a mood, inspect it, take a similarity pool from the index, let the curator LLM build an arc, apply a quality floor, review a draft and publish. Music services sit behind a provider interface.">
+        <figcaption>Two stages: build the library once, then curate as often as you like.</figcaption>
+      </figure>
+      <div class="prose">
+        <ul>
+          <li><strong>Two-stage AI.</strong> Each song's lyrics are distilled once, offline, into a compact profile, and embedded into a semantic index. Curation then reasons over short profiles, never raw lyrics, so it fits a small model's context window.</li>
+          <li><strong>The pipeline:</strong> sync liked songs and lyrics → distill → embed → describe a mood → similarity pool → a curator LLM builds the arc → quality floor → draft → publish.</li>
+          <li><strong>Built like a platform.</strong>
+            <ul>
+              <li>Layers: a Rust core library, plus a CLI, an HTTP server and a React/TypeScript web client.</li>
+              <li>A versioned contract between server and client, with the TypeScript types generated from Rust.</li>
+              <li>A background job system with a one-GPU lock.</li>
+              <li>Versioned database migrations with data lineage.</li>
+              <li>A provider interface, so other music services can plug in.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="decisions" data-stage="decisions" aria-labelledby="decisions-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="decisions-h">decisions <span class="sub">hypothesis → measured → decided</span></h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Keywords → meaning.</strong> Keyword matching couldn't find a song about a fatal car crash for a grief description. Embeddings ranked it first, and correctly left it out of a "driving" playlist. Matching became semantic, with keywords as the fallback only.</li>
+          <li><strong>A small model misread a song.</strong> A 3B model read "Heavy Is the Crown" as a hopeless-relationship song. A 7B model read it correctly, as the weight of responsibility. After re-distilling, the two crown songs went from excluded to first and second. I traded speed for accuracy.</li>
+          <li><strong>Richer embeddings.</strong> Embedding profile plus lyrics, instead of the profile alone, widened score spread by 24% and the on-theme/off-theme gap by 18%. Adopted.</li>
+          <li><strong>Turning off my own feature.</strong> Blind A/B tests found the re-rank pass no better than curating straight from the similarity pool, and about 4× slower. It's off by default, and the README says why.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="results" data-stage="results" aria-labelledby="results-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="results-h">results</h2>
+      <div class="prose">
+        <ul>
+          <li>About 13,400 lines of Rust and TypeScript and 137 tests.</li>
+          <li>195 commits and 53 merged pull requests since September 2026, each reviewed by me on GitHub.</li>
+          <li>A warm curate takes about 36 seconds on a 6 GB GPU.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="ai" data-stage="ai" aria-labelledby="ai-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="ai-h">how I worked with AI</h2>
+      <div class="prose">
+        <p>I used Claude Code as the implementation partner. I owned the architecture, the constraints and every design decision, and I reviewed every change as its own pull request before it merged. When a re-rank change quietly dropped the backbone of a playlist, I caught it ("the old playlist was stronger"), and the fix became prune-only.</p>
+      </div>
+    </section>
+
+    <section class="step" id="next" data-stage="next" aria-labelledby="next-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="next-h">next <span class="sub">what I'd change before hosting it</span></h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Make publish idempotent,</strong> so a double-click can't create two playlists.</li>
+          <li><strong>Replace the trusted-network identity with real authentication.</strong></li>
+          <li><strong>Add a deterministic seed,</strong> so A/B tests are reproducible.</li>
+          <li><strong>Add a CI workflow</strong> for tests, lints and generated-type checks.</li>
+        </ul>
+        <p>Beyond those fixes, hosting would let me move to a thin client, bigger models, and a shared per-song profile cache.</p>
+      </div>
+      <p class="aside"><strong>Code:</strong> the repository is private. A code walkthrough is available on request.</p>
+      <div class="stack"><span class="chip">Rust</span><span class="chip">axum</span><span class="chip">SQLite</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Ollama (qwen2.5 7B)</span><span class="chip">nomic-embed-text</span><span class="chip">LRCLIB</span><span class="chip">Spotify Web API</span></div>
+    </section>
+  </div>
+
+  <nav class="next-pages" aria-label="More work">
+    <a href="../work/event-driven-pipelines.html">← Pipelines as code</a>
+    <a href="deadball.html">Next: Deadball →</a>
+  </nav>
+</div>
+</main>
+
+<footer><div class="inner"><span>© 2026 Daryll France</span><a href="https://www.linkedin.com/in/darylldfrance/" rel="me">LinkedIn</a></div></footer>
+</body>
+</html>

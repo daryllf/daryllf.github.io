@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="t d">
+  <title id="t">Where my team's layer sat in Adobe's multi-team CI/CD and GitOps platform</title>
+  <desc id="d">Developers' service changes flow through the provisioning team to the hub layer my team ran, where Argo CD keeps each service's state in place across 300+ remote Kubernetes clusters managed by the cluster team. The hub grew from 2 to 4 clusters, the last in a new high-security AWS account. My team also built the platform's containers.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9AA3AE"/></marker>
+    <style>
+      .t{font-family:'Space Grotesk','Inter','Segoe UI',system-ui,sans-serif;fill:#E6E8EB}
+      .s{font-family:'Inter','Segoe UI',system-ui,sans-serif;fill:#9AA3AE}
+      .m{font-family:'JetBrains Mono',Consolas,monospace;letter-spacing:.08em}
+      .other{fill:#161B22;stroke:#30363D;stroke-width:1.5}
+      .mine{fill:#13202E;stroke:#5E97C8;stroke-width:2}
+      .flow{stroke:#9AA3AE;stroke-width:1.5;fill:none;marker-end:url(#ah)}
+    </style>
+  </defs>
+
+  <!-- Developers -->
+  <rect class="other" x="20" y="120" width="170" height="150" rx="12"/>
+  <text class="t" x="105" y="168" text-anchor="middle" font-size="26" font-weight="700">5,000+</text>
+  <text class="s" x="105" y="190" text-anchor="middle" font-size="14">developers</text>
+  <text class="t" x="105" y="226" text-anchor="middle" font-size="22" font-weight="700">1,000+</text>
+  <text class="s" x="105" y="248" text-anchor="middle" font-size="14">services</text>
+
+  <path class="flow" d="M190,195 H238"/>
+
+  <!-- Provisioning -->
+  <rect class="other" x="242" y="135" width="160" height="120" rx="12"/>
+  <text class="t" x="322" y="180" text-anchor="middle" font-size="17" font-weight="600">Provisioning</text>
+  <text class="s" x="322" y="204" text-anchor="middle" font-size="13">allocations, forwards</text>
+  <text class="s" x="322" y="222" text-anchor="middle" font-size="13">config changes</text>
+
+  <path class="flow" d="M402,195 H450"/>
+
+  <!-- My team's hub layer -->
+  <rect class="mine" x="454" y="40" width="270" height="330" rx="14"/>
+  <text class="m" x="474" y="68" font-size="12" fill="#5E97C8">MY TEAM'S LAYER</text>
+  <text class="t" x="474" y="96" font-size="18" font-weight="600">Hub clusters running Argo CD</text>
+  <text class="s" x="474" y="118" font-size="12.5">configuration · management · tuning</text>
+
+  <rect x="474" y="138" width="110" height="56" rx="8" fill="#161B22" stroke="#5E97C8"/>
+  <text class="t" x="529" y="171" text-anchor="middle" font-size="14">Hub 1</text>
+  <rect x="594" y="138" width="110" height="56" rx="8" fill="#161B22" stroke="#5E97C8"/>
+  <text class="t" x="649" y="171" text-anchor="middle" font-size="14">Hub 2</text>
+  <rect x="474" y="204" width="110" height="56" rx="8" fill="#161B22" stroke="#3FB950"/>
+  <text class="t" x="529" y="237" text-anchor="middle" font-size="14">Hub 3</text>
+  <rect x="594" y="204" width="110" height="56" rx="8" fill="#161B22" stroke="#3FB950" stroke-dasharray="5 4"/>
+  <text class="t" x="649" y="230" text-anchor="middle" font-size="14">Hub 4</text>
+  <text class="s" x="649" y="248" text-anchor="middle" font-size="10.5">high-security account</text>
+
+  <text class="m" x="474" y="290" font-size="12" fill="#3FB950">✓ 2 → 4 HUBS, ON SCHEDULE</text>
+  <text class="s" x="474" y="312" font-size="13">doubling the services it could support</text>
+  <text class="s" x="474" y="334" font-size="12">Hub 4: a new AWS account, layered on</text>
+  <text class="s" x="474" y="352" font-size="12">another team's security baseline</text>
+
+  <path class="flow" d="M724,195 H772"/>
+  <text class="s" x="748" y="182" text-anchor="middle" font-size="11">sync</text>
+
+  <!-- Remote clusters -->
+  <rect class="other" x="776" y="110" width="164" height="170" rx="12"/>
+  <g fill="#1F2630" stroke="#30363D">
+    <rect x="796" y="130" width="24" height="24" rx="4"/><rect x="828" y="130" width="24" height="24" rx="4"/><rect x="860" y="130" width="24" height="24" rx="4"/><rect x="892" y="130" width="24" height="24" rx="4"/>
+    <rect x="796" y="162" width="24" height="24" rx="4"/><rect x="828" y="162" width="24" height="24" rx="4"/><rect x="860" y="162" width="24" height="24" rx="4"/><rect x="892" y="162" width="24" height="24" rx="4"/>
+  </g>
+  <text class="t" x="858" y="220" text-anchor="middle" font-size="20" font-weight="700">300+</text>
+  <text class="s" x="858" y="240" text-anchor="middle" font-size="13">remote Kubernetes</text>
+  <text class="s" x="858" y="258" text-anchor="middle" font-size="13">clusters (cluster team)</text>
+
+  <!-- Containers -->
+  <rect class="mine" x="454" y="390" width="270" height="62" rx="12"/>
+  <text class="m" x="474" y="414" font-size="12" fill="#5E97C8">MY TEAM</text>
+  <text class="t" x="474" y="438" font-size="15">Built the platform's containers</text>
+  <text class="s" x="704" y="414" text-anchor="end" font-size="12">Bazel · NativeLink RBE</text>
+
+  <!-- Legend -->
+  <rect x="20" y="400" width="14" height="14" rx="3" class="mine"/>
+  <text class="s" x="42" y="412" font-size="13">my team</text>
+  <rect x="20" y="424" width="14" height="14" rx="3" class="other"/>
+  <text class="s" x="42" y="436" font-size="13">other teams</text>
+  <text class="s" x="20" y="466" font-size="11.5">Scale figures describe the whole multi-team platform.</text>
+</svg>

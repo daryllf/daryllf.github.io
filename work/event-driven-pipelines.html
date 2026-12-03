@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From straight-line pipelines to pipelines as code · Daryll France</title>
+<meta name="description" content="An event-driven re-architecture, a project that had to stop, and the pivot Document Cloud built its platform on.">
+<link rel="canonical" href="https://daryllf.github.io/work/event-driven-pipelines.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Daryll France">
+<meta property="og:title" content="From straight-line pipelines to pipelines as code">
+<meta property="og:description" content="An event-driven re-architecture, a project that had to stop, and the pivot Document Cloud built its platform on.">
+<meta property="og:url" content="https://daryllf.github.io/work/event-driven-pipelines.html">
+<meta property="og:image" content="https://daryllf.github.io/assets/img/og/og-event-driven-pipelines.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="From straight-line pipelines to pipelines as code.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1117">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="stagebar" aria-label="Steps">
+  <div class="inner">
+    <a class="home" href="../index.html">Daryll France</a>
+    <ol>
+      <li data-for="context"><a href="#context"><span class="dot" aria-hidden="true"></span>context</a></li>
+      <li data-for="act-1"><a href="#act-1"><span class="dot" aria-hidden="true"></span>act 1</a></li>
+      <li data-for="act-2"><a href="#act-2"><span class="dot" aria-hidden="true"></span>act 2</a></li>
+      <li data-for="act-3"><a href="#act-3"><span class="dot" aria-hidden="true"></span>act 3</a></li>
+      <li data-for="decisions"><a href="#decisions"><span class="dot" aria-hidden="true"></span>decisions</a></li>
+      <li data-for="results"><a href="#results"><span class="dot" aria-hidden="true"></span>results</a></li>
+      <li data-for="learned"><a href="#learned"><span class="dot" aria-hidden="true"></span>learned</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main">
+<div class="track">
+  <header class="job-head">
+    <p class="crumb"><a href="../index.html#deploy">← All work</a></p>
+    <h1>From straight-line pipelines to pipelines as code</h1>
+    <p class="lede">An event-driven re-architecture, a project that had to stop, and the pivot Document Cloud built its platform on.</p>
+    <div class="job-meta"><span>Adobe</span><span>Software Development Engineer (including my time as tech lead)</span><span>2017 to 2021</span><span class="ok">✓ passed</span></div>
+  </header>
+
+  <div class="steps">
+    <section class="step" id="context" data-stage="context" aria-labelledby="context-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="context-h">context</h2>
+      <div class="prose">
+        <p>Adobe's in-house CI/CD platform (Rails, JavaScript, React, AWS, SQL) already existed when I joined. Pipelines ran as straight-line execution: step A to step B, with little room for teams to shape their own flow.</p>
+      </div>
+      <figure class="diagram reveal">
+        <img src="../assets/img/diagrams/pipelines-three-acts.svg" width="960" height="420" alt="Act 1: the platform moved from straight-line execution to an event-driven design. Act 2: a graph-based rebuild grew too complex and could not match the existing platform's performance, so it stopped. Act 3: pipelines as code, where YAML in different schemas, including Document Cloud's own, is translated into the platform's native pipelines.">
+        <figcaption>The story in three acts.</figcaption>
+      </figure>
+    </section>
+
+    <section class="step" id="act-1" data-stage="act-1" aria-labelledby="act-1-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="act-1-h">build <span class="sub">act 1: event-driven</span></h2>
+      <div class="prose">
+        <p>As an engineer on the platform, I re-architected it from straight-line execution to an event-driven design. That opened the door to pipelines teams could customize. On top of it I built two features:</p>
+        <ul>
+          <li><strong>Deployment guardrails</strong> that blocked production deploys during restricted periods unless an exception was granted.</li>
+          <li><strong>Alternate branch merging</strong>, which kept non-production deploys moving without touching the main branch.</li>
+        </ul>
+        <p>I also hardened the AWS CodeBuild and Lambda build environments with security fixes that let teams run customized pipelines safely. I cut CI build time and cost, and designed observability and monitoring for the platform.</p>
+      </div>
+    </section>
+
+    <section class="step" id="act-2" data-stage="act-2" aria-labelledby="act-2-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="act-2-h">build <span class="sub">act 2: the project that had to stop</span></h2>
+      <div class="prose">
+        <p>Later, as tech lead, I oversaw a project to rebuild the pipeline engine on a graph-based architecture, and helped with its technical side. It borrowed much of the event-driven architecture. After 6 to 9 months it had grown too complex, and it couldn't reach its performance target of at least matching the existing platform.</p>
+      </div>
+    </section>
+
+    <section class="step" id="act-3" data-stage="act-3" aria-labelledby="act-3-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="act-3-h">build <span class="sub">act 3: the pivot</span></h2>
+      <div class="prose">
+        <p>I introduced the idea of productizing pipelines as code, and the team pivoted the whole effort to it. The package already included translators: every pipeline was written in YAML, but teams could use different schemas. One followed the platform's familiar structure. Document Cloud used an entirely different schema of its own. Each was translated into the platform's native pipelines.</p>
+      </div>
+    </section>
+
+    <section class="step" id="decisions" data-stage="decisions" aria-labelledby="decisions-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="decisions-h">decisions</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Stop, and keep what's valuable.</strong> The graph-based rebuild wasn't going to land. Pipelines as code was the piece worth shipping.</li>
+          <li><strong>Meet teams where they are.</strong> Translators let a team keep its own pipeline schema and still run on the shared platform.</li>
+          <li><strong>Speed and safety together.</strong> Guardrails protected production during restricted periods, and alternate branch merging kept everything else moving.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="results" data-stage="results" aria-labelledby="results-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="results-h">results</h2>
+      <div class="prose">
+        <p>Document Cloud, one of Adobe's three business clouds, built its platform on pipelines as code, keeping its own schema while running on the shared platform.</p>
+      </div>
+    </section>
+
+    <section class="step" id="learned" data-stage="learned" aria-labelledby="learned-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="learned-h">learned</h2>
+      <p class="hook">The most useful thing I did on that project wasn't writing code. It was seeing which part of it was worth saving.</p>
+      <div class="stack" style="margin-top:24px"><span class="chip">Ruby on Rails</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">AWS CodeBuild</span><span class="chip">AWS Lambda</span><span class="chip">SQL</span><span class="chip">YAML</span></div>
+    </section>
+  </div>
+
+  <nav class="next-pages" aria-label="More work">
+    <a href="argo-infrastructure.html">← Argo CD infrastructure</a>
+    <a href="../projects/ambiance.html">Next: Ambiance →</a>
+  </nav>
+</div>
+</main>
+
+<footer><div class="inner"><span>© 2026 Daryll France</span><a href="https://www.linkedin.com/in/darylldfrance/" rel="me">LinkedIn</a></div></footer>
+</body>
+</html>

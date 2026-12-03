@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
+  <title id="t">From straight-line pipelines to pipelines as code, in three acts</title>
+  <desc id="d">Act 1: the platform moved from straight-line execution to an event-driven design. Act 2: a graph-based rebuild grew too complex and could not match the existing platform's performance, so it stopped. Act 3: pipelines as code, where YAML in different schemas, including Document Cloud's own, is translated into the platform's native pipelines.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9AA3AE"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5E97C8"/></marker>
+    <style>
+      .t{font-family:'Space Grotesk','Inter','Segoe UI',system-ui,sans-serif;fill:#E6E8EB}
+      .s{font-family:'Inter','Segoe UI',system-ui,sans-serif;fill:#9AA3AE}
+      .m{font-family:'JetBrains Mono',Consolas,monospace;letter-spacing:.08em}
+      .panel{fill:#161B22;stroke:#30363D;stroke-width:1.5}
+      .node{fill:#1F2630;stroke:#30363D;stroke-width:1.5}
+      .nodeb{fill:#13202E;stroke:#5E97C8;stroke-width:1.5}
+      .flow{stroke:#9AA3AE;stroke-width:1.5;fill:none;marker-end:url(#ah)}
+      .flowb{stroke:#5E97C8;stroke-width:1.5;fill:none;marker-end:url(#ab)}
+    </style>
+  </defs>
+
+  <!-- ACT 1 -->
+  <rect class="panel" x="10" y="10" width="300" height="400" rx="14"/>
+  <text class="m" x="30" y="40" font-size="12" fill="#5E97C8">ACT 1 · ENGINEER</text>
+  <text class="t" x="30" y="66" font-size="19" font-weight="600">Event-driven</text>
+
+  <text class="s" x="30" y="100" font-size="12">before: straight-line</text>
+  <rect class="node" x="30" y="112" width="60" height="34" rx="6"/><text class="s" x="60" y="134" text-anchor="middle" font-size="13">A</text>
+  <rect class="node" x="120" y="112" width="60" height="34" rx="6"/><text class="s" x="150" y="134" text-anchor="middle" font-size="13">B</text>
+  <rect class="node" x="210" y="112" width="60" height="34" rx="6"/><text class="s" x="240" y="134" text-anchor="middle" font-size="13">C</text>
+  <path class="flow" d="M90,129 H116"/><path class="flow" d="M180,129 H206"/>
+
+  <text class="s" x="30" y="186" font-size="12">after: steps react to events</text>
+  <line x1="40" y1="250" x2="280" y2="250" stroke="#5E97C8" stroke-width="3" stroke-linecap="round"/>
+  <text class="m" x="40" y="270" font-size="11" fill="#5E97C8">EVENTS</text>
+  <rect class="nodeb" x="30" y="198" width="76" height="30" rx="6"/><text class="t" x="68" y="218" text-anchor="middle" font-size="12">build</text>
+  <rect class="nodeb" x="122" y="198" width="76" height="30" rx="6"/><text class="t" x="160" y="218" text-anchor="middle" font-size="12">test</text>
+  <rect class="nodeb" x="214" y="198" width="76" height="30" rx="6"/><text class="t" x="252" y="218" text-anchor="middle" font-size="12">deploy</text>
+  <path d="M68,228 V248 M160,228 V248 M252,228 V248" stroke="#5E97C8" stroke-width="1.5"/>
+  <rect class="nodeb" x="60" y="290" width="200" height="30" rx="6"/><text class="t" x="160" y="310" text-anchor="middle" font-size="12">guardrails · alternate branch merge</text>
+  <path d="M160,252 V286" stroke="#5E97C8" stroke-width="1.5"/>
+  <text class="s" x="30" y="352" font-size="12.5">Customizable pipelines on the</text>
+  <text class="s" x="30" y="370" font-size="12.5">existing platform. I built the</text>
+  <text class="s" x="30" y="388" font-size="12.5">guardrail and branch-merge features.</text>
+
+  <!-- ACT 2 -->
+  <rect class="panel" x="330" y="10" width="300" height="400" rx="14"/>
+  <text class="m" x="350" y="40" font-size="12" fill="#D29922">ACT 2 · TECH LEAD</text>
+  <text class="t" x="350" y="66" font-size="19" font-weight="600">Graph-based rebuild</text>
+  <g stroke="#3A414B" stroke-width="1.3">
+    <line x1="390" y1="120" x2="480" y2="105"/><line x1="390" y1="120" x2="450" y2="180"/><line x1="480" y1="105" x2="560" y2="130"/>
+    <line x1="480" y1="105" x2="450" y2="180"/><line x1="450" y1="180" x2="540" y2="200"/><line x1="560" y1="130" x2="540" y2="200"/>
+    <line x1="390" y1="120" x2="400" y2="230"/><line x1="400" y1="230" x2="450" y2="180"/><line x1="400" y1="230" x2="500" y2="260"/>
+    <line x1="540" y1="200" x2="500" y2="260"/><line x1="560" y1="130" x2="590" y2="235"/><line x1="590" y1="235" x2="500" y2="260"/>
+    <line x1="480" y1="105" x2="540" y2="200"/><line x1="390" y1="120" x2="560" y2="130"/><line x1="450" y1="180" x2="590" y2="235"/>
+  </g>
+  <g fill="#1F2630" stroke="#4A525D" stroke-width="1.5">
+    <circle cx="390" cy="120" r="9"/><circle cx="480" cy="105" r="9"/><circle cx="560" cy="130" r="9"/><circle cx="450" cy="180" r="9"/>
+    <circle cx="540" cy="200" r="9"/><circle cx="400" cy="230" r="9"/><circle cx="590" cy="235" r="9"/><circle cx="500" cy="260" r="9"/>
+  </g>
+  <rect x="380" y="290" width="200" height="34" rx="17" fill="#2A2112" stroke="#D29922"/>
+  <text class="m" x="480" y="312" text-anchor="middle" font-size="12" fill="#D29922">■ STOPPED AT 6 TO 9 MONTHS</text>
+  <text class="s" x="350" y="352" font-size="12.5">Built on the event-driven work,</text>
+  <text class="s" x="350" y="370" font-size="12.5">but too complex, and it couldn't</text>
+  <text class="s" x="350" y="388" font-size="12.5">match the existing performance.</text>
+
+  <!-- ACT 3 -->
+  <rect class="panel" x="650" y="10" width="300" height="400" rx="14" stroke="#3FB950"/>
+  <text class="m" x="670" y="40" font-size="12" fill="#3FB950">ACT 3 · THE PIVOT</text>
+  <text class="t" x="670" y="66" font-size="19" font-weight="600">Pipelines as code</text>
+  <rect class="node" x="670" y="86" width="262" height="36" rx="6"/>
+  <text class="m" x="682" y="108" font-size="10.5" fill="#9AA3AE">.yaml</text><text class="t" x="730" y="108" font-size="12.5">the platform's familiar schema</text>
+  <rect class="node" x="670" y="130" width="262" height="36" rx="6"/>
+  <text class="m" x="682" y="152" font-size="10.5" fill="#9AA3AE">.yaml</text><text class="t" x="730" y="152" font-size="12.5">Document Cloud's own schema</text>
+  <path class="flowb" d="M801,166 V176"/>
+  <rect class="nodeb" x="670" y="180" width="262" height="40" rx="6"/>
+  <text class="t" x="801" y="205" text-anchor="middle" font-size="13">translators</text>
+  <path class="flowb" d="M801,220 V246"/>
+  <rect class="nodeb" x="670" y="250" width="262" height="40" rx="6"/>
+  <text class="t" x="801" y="275" text-anchor="middle" font-size="13">the platform's native pipelines</text>
+  <text class="m" x="670" y="320" font-size="12" fill="#3FB950">✓ DOCUMENT CLOUD BUILT ON IT</text>
+  <text class="s" x="670" y="352" font-size="12.5">I introduced the idea of productizing</text>
+  <text class="s" x="670" y="370" font-size="12.5">pipelines as code, and the team</text>
+  <text class="s" x="670" y="388" font-size="12.5">pivoted the whole effort to it.</text>
+</svg>

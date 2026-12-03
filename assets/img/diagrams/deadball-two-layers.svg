@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t d">
+  <title id="t">Deadball's two layers</title>
+  <desc id="d">The league app on top: a CLI, a daily newspaper, the ballpark view for live play, and an MCP server that an AI tester uses to run thousands of games, all stored in SQLite. Every play runs through the engine underneath, where each rule is a model in a TOML file: inputs, formula steps ordered by a topological sort, and outputs. Models call sub-models with cycle detection, and dice are seedable so tests are deterministic.</desc>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5E97C8"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3FB950"/></marker>
+    <style>
+      .t{font-family:'Space Grotesk','Inter','Segoe UI',system-ui,sans-serif;fill:#E6E8EB}
+      .s{font-family:'Inter','Segoe UI',system-ui,sans-serif;fill:#9AA3AE}
+      .m{font-family:'JetBrains Mono',Consolas,monospace;letter-spacing:.08em}
+      .lane{fill:#161B22;stroke:#30363D;stroke-width:1.5}
+      .n{fill:#13202E;stroke:#5E97C8;stroke-width:1.5}
+      .g{fill:#13202E;stroke:#3FB950;stroke-width:1.5}
+      .f{stroke:#5E97C8;stroke-width:1.5;fill:none;marker-end:url(#ab)}
+    </style>
+  </defs>
+
+  <!-- Layer 1: the league app -->
+  <rect class="lane" x="10" y="10" width="940" height="160" rx="14"/>
+  <text class="m" x="30" y="38" font-size="12" fill="#5E97C8">THE LEAGUE</text>
+  <text class="s" x="132" y="38" font-size="12.5">seasons, championships, offseasons</text>
+
+  <rect class="n" x="30" y="60" width="120" height="80" rx="10"/>
+  <text class="t" x="90" y="95" text-anchor="middle" font-size="16" font-weight="600">CLI</text>
+  <text class="s" x="90" y="117" text-anchor="middle" font-size="12">run the league</text>
+
+  <rect class="n" x="166" y="60" width="150" height="80" rx="10"/>
+  <text class="t" x="241" y="95" text-anchor="middle" font-size="16" font-weight="600">Newspaper</text>
+  <text class="s" x="241" y="117" text-anchor="middle" font-size="12">standings, box scores</text>
+
+  <rect class="n" x="332" y="60" width="160" height="80" rx="10"/>
+  <text class="t" x="412" y="95" text-anchor="middle" font-size="16" font-weight="600">Ballpark view</text>
+  <text class="s" x="412" y="117" text-anchor="middle" font-size="12">live play, your calls</text>
+
+  <rect class="g" x="508" y="60" width="140" height="80" rx="10"/>
+  <text class="t" x="578" y="95" text-anchor="middle" font-size="16" font-weight="600">MCP server</text>
+  <text class="s" x="578" y="117" text-anchor="middle" font-size="12">simulation tools</text>
+
+  <path d="M688,100 H654" stroke="#3FB950" stroke-width="1.5" fill="none" marker-end="url(#ag)"/>
+  <rect x="692" y="60" width="118" height="80" rx="10" fill="#122117" stroke="#3FB950" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="t" x="751" y="95" text-anchor="middle" font-size="16" font-weight="600">AI tester</text>
+  <text class="s" x="751" y="117" text-anchor="middle" font-size="12">hunts anomalies</text>
+
+  <g>
+    <path d="M832,72 v52 a50,13 0 0 0 100,0 v-52" fill="#1F2630" stroke="#9AA3AE" stroke-width="1.5"/>
+    <ellipse cx="882" cy="72" rx="50" ry="13" fill="#1F2630" stroke="#9AA3AE" stroke-width="1.5"/>
+    <text class="t" x="882" y="110" text-anchor="middle" font-size="14">SQLite</text>
+    <text class="s" x="882" y="127" text-anchor="middle" font-size="11">every game</text>
+  </g>
+
+  <!-- connector -->
+  <path class="f" d="M412,170 V226" stroke-dasharray="5 4"/>
+  <text class="s" x="426" y="203" font-size="12.5">every play runs through the engine</text>
+
+  <!-- Layer 2: the engine -->
+  <rect class="lane" x="10" y="230" width="940" height="160" rx="14"/>
+  <text class="m" x="30" y="258" font-size="12" fill="#5E97C8">THE ENGINE</text>
+  <text class="s" x="132" y="258" font-size="12.5">rules live in data, not code</text>
+
+  <rect x="30" y="274" width="566" height="100" rx="12" fill="none" stroke="#30363D" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text class="m" x="46" y="292" font-size="10.5" fill="#9AA3AE">A MODEL · ONE TOML FILE</text>
+
+  <rect class="n" x="46" y="302" width="140" height="58" rx="10"/>
+  <text class="t" x="116" y="337" text-anchor="middle" font-size="15" font-weight="600">Inputs</text>
+  <path class="f" d="M186,331 H210"/>
+  <rect class="n" x="214" y="302" width="210" height="58" rx="10"/>
+  <text class="t" x="319" y="326" text-anchor="middle" font-size="15" font-weight="600">Formula steps</text>
+  <text class="s" x="319" y="346" text-anchor="middle" font-size="11.5">ordered by topological sort</text>
+  <path class="f" d="M424,331 H448"/>
+  <rect class="n" x="452" y="302" width="128" height="58" rx="10"/>
+  <text class="t" x="516" y="337" text-anchor="middle" font-size="15" font-weight="600">Outputs</text>
+
+  <path class="f" d="M596,302 H626"/>
+  <rect class="n" x="630" y="276" width="300" height="46" rx="10"/>
+  <text class="t" x="648" y="304" font-size="15" font-weight="600">Sub-models</text>
+  <text class="s" x="742" y="304" font-size="12">reusable, cycle-checked</text>
+
+  <path class="f" d="M596,350 H626"/>
+  <rect class="n" x="630" y="328" width="300" height="46" rx="10"/>
+  <text class="t" x="648" y="356" font-size="15" font-weight="600">Dice</text>
+  <text class="s" x="742" y="356" font-size="12">seedable, so tests repeat</text>
+</svg>

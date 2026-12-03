@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argo CD infrastructure: from frequent outages to a zero-outage year · Daryll France</title>
+<meta name="description" content="My team took the Argo CD infrastructure behind a multi-team platform for 5,000+ developers from numerous severe outages to a full year with zero critical outages.">
+<link rel="canonical" href="https://daryllf.github.io/work/argo-infrastructure.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Daryll France">
+<meta property="og:title" content="Argo CD infrastructure: from frequent outages to a zero-outage year">
+<meta property="og:description" content="My team took the Argo CD infrastructure behind a multi-team platform for 5,000+ developers from numerous severe outages to a full year with zero critical outages.">
+<meta property="og:url" content="https://daryllf.github.io/work/argo-infrastructure.html">
+<meta property="og:image" content="https://daryllf.github.io/assets/img/og/og-argo-infrastructure.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Argo CD infrastructure: a zero-outage year.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1117">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="stagebar" aria-label="Steps">
+  <div class="inner">
+    <a class="home" href="../index.html">Daryll France</a>
+    <ol>
+      <li data-for="context"><a href="#context"><span class="dot" aria-hidden="true"></span>context</a></li>
+      <li data-for="problem"><a href="#problem"><span class="dot" aria-hidden="true"></span>problem</a></li>
+      <li data-for="build"><a href="#build"><span class="dot" aria-hidden="true"></span>build</a></li>
+      <li data-for="decisions"><a href="#decisions"><span class="dot" aria-hidden="true"></span>decisions</a></li>
+      <li data-for="results"><a href="#results"><span class="dot" aria-hidden="true"></span>results</a></li>
+      <li data-for="learned"><a href="#learned"><span class="dot" aria-hidden="true"></span>learned</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main">
+<div class="track">
+  <header class="job-head">
+    <p class="crumb"><a href="../index.html#deploy">← All work</a></p>
+    <h1>Argo CD infrastructure: from frequent outages to a zero-outage year</h1>
+    <p class="lede">My team ran the infrastructure Argo CD runs on for a multi-team platform serving 5,000+ developers, and took it from numerous severe outages to a full year with zero critical outages.</p>
+    <div class="job-meta"><span>Adobe</span><span>Manager, Software Development</span><span>infrastructure team · 2023 to 2026</span><span class="ok">✓ passed</span></div>
+  </header>
+
+  <div class="steps">
+    <section class="step" id="context" data-stage="context" aria-labelledby="context-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="context-h">context</h2>
+      <div class="prose">
+        <p>Adobe's CI/CD and GitOps platform is a multi-team effort. 5,000+ developers use it to ship 1,000+ services to 300+ remote Kubernetes clusters.</p>
+        <ul>
+          <li>A provisioning team handles allocations.</li>
+          <li>Argo CD performs the deployments.</li>
+          <li>Another team manages the clusters.</li>
+        </ul>
+        <p>My infrastructure team ran the layer Argo CD runs on: its configuration and management, the hub clusters, and cluster performance tuning. We also built the platform's containers. I came to it from managing the team that ran the legacy pipeline through end-of-life while shipping the successor platform's service-deployment templates (Open Preview and GA, on schedule).</p>
+      </div>
+      <figure class="diagram reveal">
+        <img src="../assets/img/diagrams/argo-hub.svg" width="960" height="480" alt="Developers' service changes flow through the provisioning team to the hub layer my team ran, where Argo CD keeps each service's state in place across 300+ remote Kubernetes clusters managed by the cluster team. The hub grew from 2 to 4 clusters, the last in a new high-security AWS account. My team also built the platform's containers.">
+        <figcaption>Where my team's layer sat. Scale figures describe the whole multi-team platform.</figcaption>
+      </figure>
+    </section>
+
+    <section class="step" id="problem" data-stage="problem" aria-labelledby="problem-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="problem-h">problem</h2>
+      <div class="prose">
+        <p>When I took over, the Argo CD infrastructure had numerous severe outages. Reliability was reactive, much of our tooling was ad-hoc Bash scripts, and deep Argo CD knowledge sat with our vendor rather than with us.</p>
+      </div>
+    </section>
+
+    <section class="step" id="build" data-stage="build" aria-labelledby="build-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="build-h">build <span class="sub">what my team did</span></h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Raised the engineering bar.</strong> About 90% of our tooling moved from ad-hoc Bash scripts to code-reviewed, tested Go and Python under a full development lifecycle.</li>
+          <li><strong>Saw problems coming.</strong> We built monitoring, alerting and SLO reporting in Grafana, Splunk and ServiceNow that caught issues before they became outages.</li>
+          <li><strong>Went to the source.</strong> Deep dives into Argo CD's open-source code let us fix problems at the root. With that depth, my team found a hidden vulnerability and escalated it, leading to a community-wide upstream patch.</li>
+          <li><strong>Grew the people.</strong> Junior engineers became track leads, which freed senior engineers for architecture work.</li>
+          <li><strong>Used AI where it helped.</strong> Claude helped us ramp quickly on unfamiliar open-source code during deep dives, and build the tooling that rolled out new infrastructure.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="decisions" data-stage="decisions" aria-labelledby="decisions-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="decisions-h">decisions</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>No single fix.</strong> The zero-outage year came from all of these levers together, not one of them.</li>
+          <li><strong>Build expertise, not dependence.</strong> In-house Argo CD knowledge lowered our reliance on the vendor (Akuity), and made our conversations with vendor support better and our monitoring sharper.</li>
+          <li><strong>Scale the hub out.</strong> Hub clusters are notified of configuration changes and keep each service's state in place across all of its remote clusters. We doubled the hub from 2 to 4 clusters on schedule, doubling the services it could support.</li>
+          <li><strong>Meet a higher security bar.</strong> The fourth hub cluster ran in a new high-security AWS account. We layered our configuration on another team's security baseline, working closely with them.</li>
+          <li><strong>Make builds repeatable.</strong> We stood up NativeLink remote build execution and caching for hermetic, repeatable Bazel builds, with full backup.</li>
+          <li><strong>Own the migrations.</strong> We led the PagerDuty-to-ServiceNow on-call migration with new dashboards and alerting, and the Aqua-to-Wiz security tooling migration with the security team. I also owned end-of-life and disaster recovery planning.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="results" data-stage="results" aria-labelledby="results-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="results-h">results</h2>
+      <div class="prose">
+        <ul>
+          <li>A full year (FY2025) with <strong>zero critical outages</strong> on the Argo CD infrastructure, recognized by senior leadership as the result of sustained investment in metrics, monitoring and automation.</li>
+          <li>The hub <strong>doubled from 2 to 4 clusters</strong>, on schedule.</li>
+          <li>An <strong>upstream patch</strong> for the whole Argo CD community.</li>
+          <li>Engineers who <strong>grew into leads, an architect and a manager</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="learned" data-stage="learned" aria-labelledby="learned-h">
+      <span class="node" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="step-name" id="learned-h">learned</h2>
+      <p class="hook">Reliability isn't a project you finish. It's what a team does every day once the standards, the visibility and the people are in place.</p>
+      <p class="aside"><strong>Context:</strong> <a href="https://www.cncf.io/case-studies/adobe/">CNCF's case study on Adobe's move to GitOps with Argo</a> describes the wider platform, not my team's work.</p>
+      <div class="stack"><span class="chip">Argo CD</span><span class="chip">Kubernetes</span><span class="chip">AWS</span><span class="chip">Go</span><span class="chip">Python</span><span class="chip">Bazel</span><span class="chip">NativeLink</span><span class="chip">Grafana</span><span class="chip">Splunk</span><span class="chip">ServiceNow</span><span class="chip">Wiz</span></div>
+    </section>
+  </div>
+
+  <nav class="next-pages" aria-label="More work">
+    <a href="../index.html">← Home</a>
+    <a href="event-driven-pipelines.html">Next: from straight-line pipelines to pipelines as code →</a>
+  </nav>
+</div>
+</main>
+
+<footer><div class="inner"><span>© 2026 Daryll France</span><a href="https://www.linkedin.com/in/darylldfrance/" rel="me">LinkedIn</a></div></footer>
+</body>
+</html>
