@@ -81,7 +81,7 @@
       <h2 class="step-name" id="build-h">build <span class="sub">what my team did</span></h2>
       <div class="prose">
         <ul>
-          <li><strong>Raised the engineering bar.</strong> About 90% of our tooling moved from ad-hoc Bash scripts to code-reviewed, tested Go and Python under a full development lifecycle.</li>
+          <li><strong>Raised the engineering bar.</strong> About 90% of our tooling moved from ad-hoc Bash scripts to code-reviewed, tested Python under a full development lifecycle.</li>
           <li><strong>Saw problems coming.</strong> We built monitoring, alerting and SLO reporting in Grafana, Splunk and ServiceNow that caught issues before they became outages.</li>
           <li><strong>Went to the source.</strong> Deep dives into Argo CD's open-source code let us fix problems at the root. With that depth, my team found a hidden vulnerability and escalated it, leading to a community-wide upstream patch.</li>
           <li><strong>Grew the people.</strong> Junior engineers became track leads, which freed senior engineers for architecture work.</li>
@@ -96,7 +96,7 @@
       <div class="prose">
         <ul>
           <li><strong>No single fix.</strong> The zero-outage year came from all of these levers together, not one of them.</li>
-          <li><strong>Build expertise, not dependence.</strong> In-house Argo CD knowledge lowered our reliance on the vendor (Akuity), and made our conversations with vendor support better and our monitoring sharper.</li>
+          <li><strong>Build expertise, not dependence.</strong> In-house Argo CD knowledge lowered our reliance on the vendor (Akuity), turned vendor support into a productive two-way exchange, opened the option to scale back the contract, and sharpened our monitoring.</li>
           <li><strong>Scale the hub out.</strong> Hub clusters are notified of configuration changes and keep each service's state in place across all of its remote clusters. We doubled the hub from 2 to 4 clusters on schedule, doubling the services it could support.</li>
           <li><strong>Meet a higher security bar.</strong> The fourth hub cluster ran in a new high-security AWS account. We layered our configuration on another team's security baseline, working closely with them.</li>
           <li><strong>Make builds repeatable.</strong> We stood up NativeLink remote build execution and caching for hermetic, repeatable Bazel builds, with full backup.</li>
@@ -110,7 +110,7 @@
       <h2 class="step-name" id="results-h">results</h2>
       <div class="prose">
         <ul>
-          <li>A full year (FY2025) with <strong>zero critical outages</strong> on the Argo CD infrastructure, recognized by senior leadership as the result of sustained investment in metrics, monitoring and automation.</li>
+          <li>A full year (FY2025) with <strong>zero critical outages</strong> on the Argo CD infrastructure, recognized by senior leadership as the result of sustained investment in metrics, monitoring and automation. The added stability and performance helped persuade teams to migrate off the legacy platform.</li>
           <li>The hub <strong>doubled from 2 to 4 clusters</strong>, on schedule.</li>
           <li>An <strong>upstream patch</strong> for the whole Argo CD community.</li>
           <li>Engineers who <strong>grew into leads, an architect and a manager</strong>.</li>
@@ -123,7 +123,7 @@
       <h2 class="step-name" id="learned-h">learned</h2>
       <p class="hook">Reliability isn't a project you finish. It's what a team does every day once the standards, the visibility and the people are in place.</p>
       <p class="aside"><strong>Context:</strong> <a href="https://www.cncf.io/case-studies/adobe/">CNCF's case study on Adobe's move to GitOps with Argo</a> describes the wider platform, not my team's work.</p>
-      <div class="stack"><span class="chip">Argo CD</span><span class="chip">Kubernetes</span><span class="chip">AWS</span><span class="chip">Go</span><span class="chip">Python</span><span class="chip">Bazel</span><span class="chip">NativeLink</span><span class="chip">Grafana</span><span class="chip">Splunk</span><span class="chip">ServiceNow</span><span class="chip">Wiz</span></div>
+      <div class="stack"><span class="chip">Argo CD</span><span class="chip">Kubernetes</span><span class="chip">AWS</span><span class="chip">Python</span><span class="chip">Bazel</span><span class="chip">NativeLink</span><span class="chip">Grafana</span><span class="chip">Splunk</span><span class="chip">ServiceNow</span><span class="chip">Wiz</span></div>
     </section>
   </div>
 
